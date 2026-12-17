@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>달꾸 (DALKKU) - 내 마음대로 꾸미는 캘린더</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --lime: #72df4d;
+        --forest: #111e0d;
+        --white: #ffffff;
+        --black-frame: #0b0b0b;
+        --muted-text: #2a3826;
+        --radius-pill: 999px;
+        --radius-phone: 44px;
+        --transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Jua", -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: 0.01em;
+        color: var(--forest);
+        background-color: var(--white);
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+
+      button {
+        font-family: "Jua", -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        font-weight: 400;
+        font-synthesis: none;
+        border: none;
+        background: none;
+        cursor: pointer;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* 1. Hero Section */
+      .hero {
+        background-color: var(--lime);
+        min-height: 92vh;
+        display: flex;
+        align-items: center;
+        padding: 64px 0 80px;
+        position: relative;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .app-icon-wrap {
+        width: 178px;
+        height: 208px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        margin-bottom: 44px;
+        overflow: hidden;
+        animation: floatGentle 3.6s ease-in-out infinite;
+      }
+
+      .app-icon-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        display: block;
+      }
+
+      .hero-headline {
+        font-family: "Jua", sans-serif;
+        font-size: 2.95rem;
+        font-weight: 400;
+        font-synthesis: none;
+        color: var(--forest);
+        letter-spacing: 0.01em;
+        margin-bottom: 16px;
+        line-height: 1.32;
+        word-break: keep-all;
+      }
+
+      .hero-copy {
+        font-family: "Gowun Dodum", sans-serif;
+        font-size: 1.18rem;
+        font-weight: 400;
+        color: var(--forest);
+        max-width: 430px;
+        margin-bottom: 36px;
+        line-height: 1.72;
+        letter-spacing: 0;
+        opacity: 0.92;
+        word-break: keep-all;
+      }
+
+      .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background-color: var(--forest);
+        color: var(--white);
+        font-family: "Jua", sans-serif;
+        font-size: 1.22rem;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: 0.01em;
+        padding: 17px 40px;
+        border-radius: var(--radius-pill);
+        transition: var(--transition);
+        text-decoration: none;
+      }
+
+      .btn-dark:hover {
+        transform: translateY(-4px) scale(1.03);
+      }
+
+      .btn-dark:active {
+        transform: translateY(-1px) scale(0.98);
+      }
+
+      /* Right Phone Mockup with Video Only */
+      .hero-right {
+        display: flex;
+        justify-content: center;
+      }
+
+      .phone-frame {
+        width: 100%;
+        max-width: 360px;
+        background: var(--lime);
+        border: 8px solid var(--black-frame);
+        border-radius: var(--radius-phone);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero-phone {
+        height: 600px;
+      }
+
+      .hero-video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* 2. Feature Section */
+      .feature-section {
+        background-color: var(--white);
+        padding: 104px 0;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 64px;
+        align-items: center;
+      }
+
+      .feature-left {
+        display: flex;
+        justify-content: center;
+      }
+
+      .feature-preview {
+        width: 100%;
+        max-width: 420px;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        border-radius: 28px;
+        overflow: hidden;
+      }
+
+      .feature-img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .feature-right {
+        padding: 12px 0;
+      }
+
+      .feature-headline {
+        font-family: "Jua", sans-serif;
+        font-size: 2.48rem;
+        font-weight: 400;
+        font-synthesis: none;
+        color: var(--forest);
+        letter-spacing: 0.01em;
+        line-height: 1.34;
+        margin-bottom: 22px;
+        word-break: keep-all;
+      }
+
+      .feature-copy {
+        font-family: "Gowun Dodum", sans-serif;
+        font-size: 1.18rem;
+        font-weight: 400;
+        color: var(--muted-text);
+        line-height: 1.8;
+        letter-spacing: 0;
+        margin-bottom: 16px;
+        max-width: 480px;
+        word-break: keep-all;
+      }
+
+      .feature-copy-sub {
+        font-family: "Gowun Dodum", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 400;
+        color: var(--forest);
+        line-height: 1.75;
+        letter-spacing: 0;
+        opacity: 0.85;
+        word-break: keep-all;
+      }
+
+      /* 3. Bottom CTA Section */
+      .bottom-cta {
+        background-color: var(--lime);
+        padding: 84px 0 36px;
+        text-align: center;
+      }
+
+      .bottom-headline {
+        font-family: "Jua", sans-serif;
+        font-size: clamp(1.85rem, 3.4vw, 2.45rem);
+        font-weight: 400;
+        font-synthesis: none;
+        color: var(--forest);
+        letter-spacing: 0.01em;
+        line-height: 1.35;
+        margin-bottom: 32px;
+        word-break: keep-all;
+      }
+
+      .btn-white {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--white);
+        color: var(--forest);
+        font-family: "Jua", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 400;
+        font-synthesis: none;
+        letter-spacing: 0.01em;
+        padding: 17px 42px;
+        border-radius: var(--radius-pill);
+        transition: var(--transition);
+        text-decoration: none;
+      }
+
+      .btn-white:hover {
+        transform: translateY(-4px) scale(1.03);
+      }
+
+      /* Minimal Footer Links (Gothic) */
+      .site-footer {
+        background-color: var(--lime);
+        padding: 18px 0 32px;
+        text-align: center;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 400;
+        letter-spacing: -0.01em;
+        color: var(--forest);
+        opacity: 0.72;
+      }
+
+      .footer-links a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+        opacity: 1;
+      }
+
+      @keyframes floatGentle {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          padding: 48px 0 64px;
+          min-height: auto;
+        }
+        .hero-grid,
+        .feature-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .feature-section {
+          padding: 72px 0;
+        }
+        .feature-right {
+          text-align: center;
+        }
+        .feature-copy,
+        .feature-copy-sub {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .hero-phone {
+          height: 540px;
+        }
+        .hero-headline {
+          font-size: 2.15rem;
+          line-height: 1.34;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="app-icon-wrap">
+            <img
+              src="숏폼로고.png"
+              alt="달꾸 로고"
+              onerror="this.style.display='none';"
+            />
+          </div>
+
+          <h2 class="hero-headline">내 마음대로 꾸미는 캘린더</h2>
+          <p class="hero-copy">
+            별, 하트, 연필, 선글라스까지. 달력 위에 톡 붙여서 나만의 한 달을
+            만들어 보세요.
+          </p>
+
+          <a
+            class="btn-dark"
+            href="https://play.google.com/store/apps/details?id=com.minical.app"
+            >Google Play에서 받기</a
+          >
+        </div>
+
+        <div class="hero-right">
+          <div
+            class="phone-frame hero-phone"
+            aria-label="달꾸 앱 미리보기 영상"
+          >
+            <video
+              class="hero-video"
+              src="dalkku.mp4"
+              autoplay
+              loop
+              muted
+              playsinline
+            ></video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURE SECTION -->
+    <section class="feature-section">
+      <div class="container feature-grid">
+        <div class="feature-left">
+          <div
+            class="feature-preview"
+            aria-label="달꾸 2026년 12월 달력 꾸미기 화면"
+          >
+            <img
+              class="feature-img"
+              src="Unknown.jpeg"
+              alt="달꾸 2026년 12월 달력 꾸미기 화면"
+            />
+          </div>
+        </div>
+
+        <div class="feature-right">
+          <h2 class="feature-headline">
+            붙이는 순간,<br />평범한 달력이 달라져요
+          </h2>
+          <p class="feature-copy">
+            기다리는 날엔 하트, 특별한 날엔 별. 좋아하는 스티커로 한눈에 보이는
+            나만의 표시를 남겨 보세요.
+          </p>
+          <p class="feature-copy-sub">
+            로그인 없이 바로 시작할 수 있고, 인앱 결제도 없어요.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BOTTOM CTA SECTION -->
+    <section class="bottom-cta" id="download">
+      <div class="container">
+        <h2 class="bottom-headline">이번 달, 달꾸로 꾸며볼까요?</h2>
+        <a
+          class="btn-white"
+          href="https://play.google.com/store/apps/details?id=com.minical.app"
+          >달꾸 설치하기</a
+        >
+      </div>
+    </section>
+
+    <footer class="site-footer" aria-label="법적 고지 및 문의 안내">
+      <div class="container footer-links">
+        <a href="privacy.html">개인정보처리방침</a>
+        <span aria-hidden="true">·</span>
+        <a href="terms.html">이용약관</a>
+        <span aria-hidden="true">·</span>
+        <a href="licenses.html">라이선스</a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:wdchoijiyun@naver.com">문의</a>
+      </div>
+    </footer>
+  </body>
+</html>
